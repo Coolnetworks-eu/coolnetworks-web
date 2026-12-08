@@ -76,10 +76,15 @@ if ('IntersectionObserver' in window) {
 const floating = document.querySelector<HTMLElement>('[data-floating-cta]');
 const banner = document.querySelector<HTMLElement>('[data-cookie-banner]');
 const pageFooter = document.querySelector('footer');
+// En las páginas de diagnóstico el botón lleva al formulario de esa página, no al selector.
+const pageForm = document.getElementById('solicitud');
+if (floating && pageForm) floating.querySelector<HTMLAnchorElement>('a[href="/diagnosticos"]')?.setAttribute('href', '#solicitud');
 const updateFloating = () => {
   if (!floating) return;
   const footerInView = !!pageFooter && pageFooter.getBoundingClientRect().top < window.innerHeight;
-  const show = window.scrollY > 600 && !footerInView && (!banner || banner.hidden);
+  const formBox = pageForm?.getBoundingClientRect();
+  const formInView = !!formBox && formBox.top < window.innerHeight && formBox.bottom > 0;
+  const show = window.scrollY > 600 && !footerInView && !formInView && (!banner || banner.hidden);
   floating.classList.toggle('opacity-0', !show);
   floating.classList.toggle('translate-y-3', !show);
   floating.querySelectorAll('a').forEach((a) => a.classList.toggle('pointer-events-none', !show));
