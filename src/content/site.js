@@ -31,13 +31,6 @@ export const images = {
     desk: '/img/430117de-1a64-450e-a5fd-99f1be65ebcd.webp',
 };
 
-export const areaColors = {
-    it: '#0B5FFF',
-    ciberseguridad: '#123B7A',
-    compliance: '#22C55E',
-    ia: '#16C7D9',
-};
-
 export const nav = [
     {
         label: 'IT',

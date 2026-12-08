@@ -20,8 +20,6 @@ module.exports = {
       },
       borderRadius: { lg: 'var(--radius)', md: 'calc(var(--radius) - 2px)', sm: 'calc(var(--radius) - 4px)' },
       fontFamily: { display: ['Sora', 'Inter', 'sans-serif'] },
-      keyframes: { 'marquee-x': { '0%': { transform: 'translate(0)' }, to: { transform: 'translate(-50%)' } } },
-      animation: { marquee: 'marquee-x 38s linear infinite' },
     },
   },
   plugins: [],

@@ -140,7 +140,7 @@ const rowLink = 'inline-flex min-h-[44px] items-center gap-1.5 underline-offset-
   {/* 2. Clientes: los ocho logos, fijos */}
   <section class="border-b border-border" aria-labelledby="clientes-heading">
     <div class="mx-auto max-w-[90rem] px-6 py-10 lg:flex lg:items-center lg:gap-14">
-      <h2 id="clientes-heading" class="text-sm font-medium text-foreground/70 lg:w-[11rem] lg:shrink-0">Empresas que confían en Coolnetworks</h2>
+      <h2 id="clientes-heading" class="text-sm font-semibold text-foreground/70 lg:w-[11rem] lg:shrink-0">Empresas que confían en Coolnetworks</h2>
       <ul class="mt-7 grid grid-cols-4 items-center gap-x-6 gap-y-7 lg:mt-0 lg:flex-1 lg:grid-cols-8 lg:gap-x-10">
         {clients.map((c) => (
           <li class="flex h-12 items-center justify-center sm:h-14">
@@ -189,7 +189,7 @@ const rowLink = 'inline-flex min-h-[44px] items-center gap-1.5 underline-offset-
         {sectors.map((s) => (
           <li>
             <a class="group grid gap-x-8 gap-y-2 py-6 sm:grid-cols-[9rem_minmax(0,1fr)_1rem] sm:items-baseline" href={s.to}>
-              <h3 class="font-display text-lg font-semibold text-[hsl(var(--ink))] transition-colors group-hover:text-primary">{s.name}</h3>
+              <h3 class="flex items-center justify-between gap-4 font-display text-lg font-semibold text-[hsl(var(--ink))] transition-colors group-hover:text-primary">{s.name}<Icon name="arrow-right" class="h-4 w-4 shrink-0 text-primary sm:hidden" /></h3>
               <p class="text-base leading-relaxed text-pretty text-foreground/80">{s.text}</p>
               <Icon name="arrow-right" class="hidden h-4 w-4 self-center text-[hsl(var(--ink))] transition-transform group-hover:translate-x-1 group-hover:text-primary sm:block" />
             </a>
