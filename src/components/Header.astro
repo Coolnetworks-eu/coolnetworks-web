@@ -48,18 +48,22 @@ import { CONTACT } from '../data/site';
     </a>
     <button type="button" aria-label="Cerrar menú" data-mobile-close class="inline-flex h-11 w-11 items-center justify-center border border-border"><Icon name="x" class="h-5 w-5" strokeWidth={2} /></button>
   </div>
-  <div class="px-6 pb-10 pt-2">
-    {nav.map((group) => (
-      <div class="border-b border-border/70 py-3">
-        <p class="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">{group.label}</p>
-        <div class="grid gap-1">
-          {group.items.map((it) => <a class="py-2 text-sm text-foreground/85" href={it.to}>{it.label}</a>)}
-        </div>
-      </div>
-    ))}
-    <div class="mt-5 grid gap-3">
-      <a class="flex min-h-[44px] items-center justify-center gap-2 border border-border text-xs font-semibold uppercase tracking-[0.1em]" href="/soporte"><Icon name="life-buoy" class="h-4 w-4" strokeWidth={1.8} />Soporte clientes</a>
-      <a class="flex min-h-[44px] items-center justify-center bg-primary text-xs font-semibold uppercase tracking-[0.1em] text-primary-foreground" href="/diagnosticos">Solicitar diagnóstico</a>
+  <div class="px-6 pb-10 pt-5">
+    <div class="grid gap-3">
+      <a data-analytics="diagnostic-request" class="flex min-h-[48px] items-center justify-center bg-primary text-xs font-semibold uppercase tracking-[0.1em] text-primary-foreground" href="/diagnosticos">Solicitar diagnóstico</a>
+      <a class="flex min-h-[48px] items-center justify-center gap-2 border border-border text-xs font-semibold uppercase tracking-[0.1em] text-[hsl(var(--ink))]" href="/soporte"><Icon name="life-buoy" class="h-4 w-4" strokeWidth={1.8} />Soporte clientes</a>
     </div>
+    <nav class="mt-6 border-t border-border" aria-label="Navegación principal">
+      {nav.map((group) => (
+        <details name="menu-movil" class="group border-b border-border">
+          <summary class="flex min-h-[52px] cursor-pointer list-none items-center justify-between font-display text-lg font-semibold text-[hsl(var(--ink))] [&::-webkit-details-marker]:hidden">
+            {group.label}<Icon name="chevron-down" class="h-5 w-5 text-foreground/60 transition-transform duration-200 group-open:rotate-180" strokeWidth={2} />
+          </summary>
+          <div class="grid pb-3">
+            {group.items.map((it) => <a class="flex min-h-[44px] items-center text-base text-foreground/85" href={it.to}>{it.label}</a>)}
+          </div>
+        </details>
+      ))}
+    </nav>
   </div>
 </div>

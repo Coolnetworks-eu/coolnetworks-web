@@ -15,12 +15,16 @@ function setOpen(dd: HTMLElement, open: boolean) {
   panel.hidden = !open;
   btn.querySelector('svg')?.classList.toggle('rotate-180', open);
 }
+const canHover = window.matchMedia('(hover: hover)').matches;
 for (const dd of dropdowns) {
   const btn = dd.querySelector('button')!;
-  dd.addEventListener('mouseenter', () => setOpen(dd, true));
-  dd.addEventListener('mouseleave', () => setOpen(dd, false));
-  btn.addEventListener('click', () => {
-    const open = btn.getAttribute('aria-expanded') !== 'true';
+  dd.addEventListener('mouseenter', () => { if (canHover) setOpen(dd, true); });
+  dd.addEventListener('mouseleave', () => { if (canHover) setOpen(dd, false); });
+  btn.addEventListener('click', (e) => {
+    // Con ratón el panel ya se abrió al pasar por encima: el clic lo deja abierto.
+    // Con teclado (detail 0) o en pantalla táctil, el clic alterna.
+    const byKeyboard = e.detail === 0;
+    const open = canHover && !byKeyboard ? true : btn.getAttribute('aria-expanded') !== 'true';
     dropdowns.forEach((o) => o !== dd && setOpen(o, false));
     setOpen(dd, open);
   });
@@ -30,9 +34,13 @@ for (const dd of dropdowns) {
 // ---------- menú móvil ----------
 const mobile = document.getElementById('mobile-menu');
 const openBtn = document.querySelector<HTMLElement>('[data-mobile-open]');
+// Mientras el menú está abierto, el resto de la página no recibe foco ni clics.
+const behindMenu = [...document.querySelectorAll<HTMLElement>('header, main, footer, [data-floating-cta]')];
+const setBehindInert = (on: boolean) => behindMenu.forEach((el) => { el.inert = on; });
 function closeMobile() {
   if (!mobile || mobile.hidden) return;
   mobile.hidden = true;
+  setBehindInert(false);
   document.body.style.overflow = '';
   openBtn?.setAttribute('aria-expanded', 'false');
   openBtn?.focus();
@@ -40,6 +48,7 @@ function closeMobile() {
 openBtn?.addEventListener('click', () => {
   if (!mobile) return;
   mobile.hidden = false;
+  setBehindInert(true);
   document.body.style.overflow = 'hidden';
   openBtn.setAttribute('aria-expanded', 'true');
   mobile.querySelector<HTMLElement>('[data-mobile-close]')?.focus();
@@ -62,25 +71,30 @@ if ('IntersectionObserver' in window) {
 } else reveal.forEach((el) => el.classList.add('is-visible'));
 
 // ---------- CTA flotante ----------
+// Se enseña tras el primer tramo de scroll, y se retira mientras se ve el aviso de cookies
+// o el pie, para no tapar sus enlaces.
 const floating = document.querySelector<HTMLElement>('[data-floating-cta]');
+const banner = document.querySelector<HTMLElement>('[data-cookie-banner]');
+const pageFooter = document.querySelector('footer');
+const updateFloating = () => {
+  if (!floating) return;
+  const footerInView = !!pageFooter && pageFooter.getBoundingClientRect().top < window.innerHeight;
+  const show = window.scrollY > 600 && !footerInView && (!banner || banner.hidden);
+  floating.classList.toggle('opacity-0', !show);
+  floating.classList.toggle('translate-y-3', !show);
+  floating.querySelectorAll('a').forEach((a) => a.classList.toggle('pointer-events-none', !show));
+};
 if (floating) {
-  const links = floating.querySelectorAll('a');
-  const onScroll = () => {
-    const show = window.scrollY > 600;
-    floating.classList.toggle('opacity-0', !show);
-    floating.classList.toggle('translate-y-3', !show);
-    links.forEach((a) => a.classList.toggle('pointer-events-none', !show));
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  window.addEventListener('scroll', updateFloating, { passive: true });
+  window.addEventListener('resize', updateFloating, { passive: true });
 }
 
 // ---------- cookies ----------
-const banner = document.querySelector<HTMLElement>('[data-cookie-banner]');
 if (banner && !store.get('cn-cookie-consent')) banner.hidden = false;
 banner?.querySelectorAll<HTMLElement>('[data-cookie-choice]').forEach((b) =>
-  b.addEventListener('click', () => { store.set('cn-cookie-consent', b.dataset.cookieChoice!); banner.hidden = true; }),
+  b.addEventListener('click', () => { store.set('cn-cookie-consent', b.dataset.cookieChoice!); banner.hidden = true; updateFloating(); }),
 );
+updateFloating();
 
 // ---------- formularios (contacto y diagnósticos) ----------
 for (const form of document.querySelectorAll<HTMLFormElement>('form[data-cn-form]')) {
