@@ -1,4 +1,4 @@
-// JS mínimo del sitio: menú, carrusel, aparición al hacer scroll, CTA flotante, cookies y formularios.
+// JS mínimo del sitio: menú, aparición al hacer scroll, CTA flotante, cookies y formularios.
 // Todo el contenido es HTML estático: sin este script la web se lee igual.
 
 const store = {
@@ -81,46 +81,6 @@ if (banner && !store.get('cn-cookie-consent')) banner.hidden = false;
 banner?.querySelectorAll<HTMLElement>('[data-cookie-choice]').forEach((b) =>
   b.addEventListener('click', () => { store.set('cn-cookie-consent', b.dataset.cookieChoice!); banner.hidden = true; }),
 );
-
-// ---------- carrusel de testimonios ----------
-for (const car of document.querySelectorAll<HTMLElement>('[aria-roledescription="carrusel"]')) {
-  const track = car.querySelector<HTMLElement>('.flex.transition-transform');
-  if (!track) continue;
-  const slides = [...track.children] as HTMLElement[];
-  const dots = [...car.querySelectorAll<HTMLElement>('[role="tab"]')];
-  const live = car.querySelector('[aria-live]');
-  const [prev, next] = car.querySelectorAll<HTMLElement>('[role="group"] button');
-  const ON = ['w-8', 'bg-primary'];
-  const OFF = ['w-2.5', 'bg-[hsl(215_16%_47%/0.35)]', 'hover:bg-[hsl(215_16%_47%/0.6)]'];
-  let i = 0;
-  let timer: number | undefined;
-  const go = (n: number) => {
-    i = (n + slides.length) % slides.length;
-    track.style.transform = `translateX(-${i * 100}%)`;
-    slides.forEach((s, k) => s.setAttribute('aria-hidden', String(k !== i)));
-    dots.forEach((d, k) => {
-      d.setAttribute('aria-selected', String(k === i));
-      d.classList.remove(...(k === i ? OFF : ON));
-      d.classList.add(...(k === i ? ON : OFF));
-    });
-    if (live) live.textContent = `Testimonio ${i + 1} de ${slides.length}: ${slides[i].querySelector('[itemprop="name"]')?.textContent ?? ''}`;
-  };
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const stop = () => window.clearInterval(timer);
-  const start = () => { if (!reduce) { stop(); timer = window.setInterval(() => go(i + 1), 6000); } };
-  prev?.addEventListener('click', () => go(i - 1));
-  next?.addEventListener('click', () => go(i + 1));
-  dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
-  car.addEventListener('mouseenter', stop);
-  car.addEventListener('mouseleave', start);
-  car.addEventListener('focusin', stop);
-  car.addEventListener('focusout', start);
-  car.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') go(i - 1);
-    if (e.key === 'ArrowRight') go(i + 1);
-  });
-  start();
-}
 
 // ---------- formularios (contacto y diagnósticos) ----------
 for (const form of document.querySelectorAll<HTMLFormElement>('form[data-cn-form]')) {
