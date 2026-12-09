@@ -14,7 +14,8 @@ declare(strict_types=1);
 
 const MAX_LEN = ['company' => 200, 'contact_name' => 200, 'sector' => 200, 'email' => 200, 'phone' => 60,
     'contact' => 200, 'situation' => 4000, 'goal' => 4000];
-const FORMS = ['contacto' => 'Contacto', 'diagnostico-it' => 'Diagnóstico IT',
+// 'diagnostico' es el formulario de /diagnosticos cuando el visitante deja "Aún no lo sé" como área.
+const FORMS = ['contacto' => 'Contacto', 'diagnostico' => 'Diagnóstico (área por decidir)', 'diagnostico-it' => 'Diagnóstico IT',
     'diagnostico-ciberseguridad' => 'Diagnóstico Ciberseguridad', 'diagnostico-compliance' => 'Diagnóstico Compliance',
     'diagnostico-ia-360' => 'Diagnóstico IA 360'];
 

@@ -5,10 +5,10 @@ import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import { CONTACT } from '../data/site';
 
-// El valor de cada opción es el campo "form" que ya entiende php/contacto.php.
-// "Aún no lo sé" entra como "contacto": el PHP no tiene un tipo propio para un diagnóstico sin área.
+// El valor de cada opción es el campo "form" que valida php/contacto.php (lista FORMS):
+// si se añade o se cambia uno aquí, hay que tocarlo también allí o el envío da error 400.
 const areas = [
-  { value: 'contacto', label: 'Aún no lo sé' },
+  { value: 'diagnostico', label: 'Aún no lo sé' },
   { value: 'diagnostico-it', label: 'IT' },
   { value: 'diagnostico-ciberseguridad', label: 'Ciberseguridad' },
   { value: 'diagnostico-compliance', label: 'Compliance' },
