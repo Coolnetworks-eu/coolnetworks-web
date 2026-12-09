@@ -2,6 +2,26 @@
 // Importado del sitio Horizons (https://coolnetworks.it/diagnosticos) el 2026-11-19.
 // El contenido es HTML con clases de Tailwind: se edita aquí directamente.
 import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { CONTACT } from '../data/site';
+
+// El valor de cada opción es el campo "form" que valida php/contacto.php (lista FORMS):
+// si se añade o se cambia uno aquí, hay que tocarlo también allí o el envío da error 400.
+const areas = [
+  { value: 'diagnostico', label: 'Aún no lo sé' },
+  { value: 'diagnostico-it', label: 'IT' },
+  { value: 'diagnostico-ciberseguridad', label: 'Ciberseguridad' },
+  { value: 'diagnostico-compliance', label: 'Compliance' },
+  { value: 'diagnostico-ia-360', label: 'IA 360' },
+];
+const diagnostics = [
+  { name: 'Diagnóstico IT', to: '/diagnosticos/it', text: 'Revisamos el estado de tu infraestructura, tu soporte y tus copias, y te devolvemos un plan priorizado.' },
+  { name: 'Diagnóstico de Ciberseguridad', to: '/diagnosticos/ciberseguridad', text: 'Medimos tu exposición real y te entregamos hallazgos priorizados por riesgo e impacto de negocio.' },
+  { name: 'Diagnóstico de Compliance', to: '/diagnosticos/compliance', text: 'Aclaramos la certificación o marco objetivo y medimos tu madurez real frente a los requisitos.' },
+  { name: 'Diagnóstico IA 360', to: '/diagnosticos/ia-360', text: 'Identificamos dónde la IA puede ahorrar tiempo o coste en tu empresa, y dónde no conviene.' },
+];
+const label = 'text-xs font-semibold uppercase tracking-[0.1em] text-[hsl(var(--ink))]';
+const input = 'min-h-[46px] border border-input bg-background px-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-primary';
 const meta = {
   "title": "Diagnósticos empresariales | IT, ciberseguridad, compliance, IA",
   "description": "Diagnósticos gratuitos. Evaluamos tu situación en IT, ciberseguridad, compliance e IA. Solicita tu diagnóstico ahora.",
@@ -41,41 +61,79 @@ const meta = {
       </li>
     </ol>
   </nav>
-  <section class="relative overflow-hidden bg-[hsl(var(--ink))] text-white">
-    <img src="/img/1f643670-e3ea-4d78-9b61-da262cc598bb.webp" alt="" aria-hidden="true" loading="lazy" class="absolute inset-0 h-full w-full object-cover opacity-20">
-    <div class="relative mx-auto max-w-[72rem] px-6 py-16 sm:py-24">
+  <section class="bg-[hsl(var(--ink))] text-white">
+    <div class="mx-auto max-w-[72rem] px-6 py-12 sm:py-16">
       <h1 class="max-w-[44rem] font-display text-3xl font-semibold leading-[1.1] tracking-tight text-balance sm:text-4xl lg:text-[2.9rem]">Empieza por saber dónde estás</h1>
-      <p class="mt-6 max-w-[44rem] text-base leading-relaxed text-white/70 sm:text-lg">Un diagnóstico inicial es la forma más rápida y económica de tomar decisiones tecnológicas con criterio. Elige el punto de partida que mejor encaja con tu situación.</p>
+      <p class="mt-6 max-w-[44rem] text-base leading-relaxed text-white/70 sm:text-lg">Un diagnóstico inicial es la forma más rápida y económica de tomar decisiones tecnológicas con criterio.</p>
       <p class="mt-4 max-w-[44rem] text-sm leading-relaxed text-white/70">Gratuito. Formulario de cinco datos, videollamada de 30 minutos e informe con prioridades.</p>
     </div>
   </section>
-  <section class="mx-auto max-w-[72rem] px-6 py-16 sm:py-20">
-    <div class="grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2">
-      <a class="group bg-card p-7 transition-colors hover:bg-accent/40" href="/diagnosticos/it">
-        <h2 class="font-display text-lg font-semibold text-[hsl(var(--ink))]">Diagnóstico IT</h2>
-        <p class="mt-2 text-base leading-relaxed text-muted-foreground">Revisamos el estado de tu infraestructura, tu soporte y tus copias, y te devolvemos un plan priorizado.</p>
-        <span class="mt-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-primary">Solicitar<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-3.5 w-3.5 transition-transform group-hover:translate-x-1"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-        </span>
-      </a>
-      <a class="group bg-card p-7 transition-colors hover:bg-accent/40" href="/diagnosticos/ciberseguridad">
-        <h2 class="font-display text-lg font-semibold text-[hsl(var(--ink))]">Diagnóstico de Ciberseguridad</h2>
-        <p class="mt-2 text-base leading-relaxed text-muted-foreground">Medimos tu exposición real y te entregamos hallazgos priorizados por riesgo e impacto de negocio.</p>
-        <span class="mt-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-primary">Solicitar<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-3.5 w-3.5 transition-transform group-hover:translate-x-1"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-        </span>
-      </a>
-      <a class="group bg-card p-7 transition-colors hover:bg-accent/40" href="/diagnosticos/compliance">
-        <h2 class="font-display text-lg font-semibold text-[hsl(var(--ink))]">Diagnóstico de Compliance</h2>
-        <p class="mt-2 text-base leading-relaxed text-muted-foreground">Aclaramos la certificación o marco objetivo y medimos tu madurez real frente a los requisitos.</p>
-        <span class="mt-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-primary">Solicitar<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-3.5 w-3.5 transition-transform group-hover:translate-x-1"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-        </span>
-      </a>
-      <a class="group bg-card p-7 transition-colors hover:bg-accent/40" href="/diagnosticos/ia-360">
-        <h2 class="font-display text-lg font-semibold text-[hsl(var(--ink))]">Diagnóstico IA 360</h2>
-        <p class="mt-2 text-base leading-relaxed text-muted-foreground">Identificamos dónde la IA puede ahorrar tiempo o coste en tu empresa, y dónde no conviene.</p>
-        <span class="mt-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-primary">Solicitar<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-3.5 w-3.5 transition-transform group-hover:translate-x-1"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-        </span>
-      </a>
+  <section class="mx-auto grid max-w-[72rem] gap-x-16 gap-y-16 px-6 py-14 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
+    <div id="solicitud" class="scroll-mt-28">
+      <h2 class="font-display text-2xl font-semibold tracking-tight text-[hsl(var(--ink))]">Solicita tu diagnóstico</h2>
+      <p class="mt-2 text-sm text-muted-foreground">Todos los campos son obligatorios.</p>
+      <form novalidate class="mt-6 border border-border bg-card p-6 sm:p-8" method="post" action="/api/contacto.php" data-cn-form="diagnostico">
+        <input type="hidden" name="source_path" value="" />
+        <input type="hidden" name="ts" value="" />
+        <fieldset>
+          <legend class={label}>Área que quieres revisar</legend>
+          <div class="mt-3 flex flex-wrap gap-2">
+            {areas.map((a, i) => (
+              <label class="cursor-pointer">
+                <input type="radio" name="form" value={a.value} checked={i === 0} class="peer sr-only" />
+                <span class="inline-flex min-h-[44px] items-center border border-input bg-background px-4 text-sm text-foreground transition-colors hover:border-[hsl(var(--ink))] peer-checked:border-[hsl(var(--ink))] peer-checked:bg-[hsl(var(--ink))] peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[hsl(var(--ring))]">{a.label}</span>
+              </label>
+            ))}
+          </div>
+          <p class="mt-3 text-sm leading-relaxed text-muted-foreground">Si no lo tienes claro, déjalo así: lo acotamos en la reunión inicial.</p>
+        </fieldset>
+        <div class="mt-7 grid gap-5 sm:grid-cols-2">
+          <div class="flex flex-col gap-2 sm:col-span-2">
+            <label for="diagnostico-company" class={label}>Nombre de la empresa</label>
+            <input id="diagnostico-company" name="company" type="text" autocomplete="organization" required maxlength="200" class={input} />
+          </div>
+          <div class="flex flex-col gap-2">
+            <label for="diagnostico-sector" class={label}>Sector</label>
+            <input id="diagnostico-sector" name="sector" type="text" required maxlength="200" class={input} />
+          </div>
+          <div class="flex flex-col gap-2">
+            <label for="diagnostico-situation" class={label}>Número de empleados</label>
+            <input id="diagnostico-situation" name="situation" type="text" required maxlength="200" class={input} />
+          </div>
+          <div class="flex flex-col gap-2 sm:col-span-2">
+            <label for="diagnostico-goal" class={label}>¿Qué necesitas resolver?</label>
+            <textarea id="diagnostico-goal" name="goal" rows="4" required maxlength="4000" class="border border-input bg-background p-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-primary"></textarea>
+          </div>
+          <div class="flex flex-col gap-2 sm:col-span-2">
+            <label for="diagnostico-contact" class={label}>Email o teléfono</label>
+            <input id="diagnostico-contact" name="contact" type="text" required maxlength="200" class={input} placeholder="email@empresa.com o teléfono" />
+          </div>
+        </div>
+        <input type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true" class="pointer-events-none absolute h-0 w-0 opacity-0" />
+        <label class="mt-6 flex items-start gap-3 text-xs leading-relaxed text-muted-foreground">
+          <input type="checkbox" name="consent" required class="mt-0.5 h-4 w-4 shrink-0 accent-[hsl(var(--primary))]" />
+          <span>Acepto el tratamiento de mis datos para atender esta solicitud, según la política de privacidad.</span>
+        </label>
+        <button type="submit" data-analytics="form-submit" class="mt-6 inline-flex min-h-[48px] w-full items-center justify-center gap-2 bg-primary px-6 text-xs font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-transform hover:bg-primary/90 active:scale-[0.98] disabled:opacity-70 sm:w-auto">Solicitar diagnóstico</button>
+        <p class="mt-4 flex items-center gap-2 text-xs text-muted-foreground">
+          <Icon name="shield-check" class="h-3.5 w-3.5 shrink-0" strokeWidth={1.8} />Gratuito. Datos tratados de forma confidencial. Sin spam comercial.
+        </p>
+        <p data-cn-form-error class="mt-4 hidden text-sm text-destructive" role="alert"></p>
+      </form>
     </div>
-    <p class="mt-8 text-base leading-relaxed text-foreground/80">¿No sabes cuál? <a data-analytics="meeting-request" class="font-semibold text-primary underline underline-offset-4" href="/empresa/contacto">Cuéntanos tu situación</a>.</p>
+    <aside>
+      <h2 class="font-display text-lg font-semibold tracking-tight text-[hsl(var(--ink))]">Qué revisa cada diagnóstico</h2>
+      <ul class="mt-5 border-b border-border">
+        {diagnostics.map((d) => (
+          <li class="border-t border-border">
+            <a class="group block py-5" href={d.to}>
+              <h3 class="flex items-center justify-between gap-4 font-display text-base font-semibold text-[hsl(var(--ink))] transition-colors group-hover:text-primary">{d.name}<Icon name="arrow-right" class="h-4 w-4 shrink-0 text-primary transition-transform group-hover:translate-x-1" /></h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{d.text}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-6 text-sm leading-relaxed text-foreground/80">¿Prefieres hablarlo? Llámanos al <a data-analytics="phone-click" class="font-semibold text-primary underline underline-offset-4" href={CONTACT.phoneHref}>{CONTACT.phone}</a> o <a data-analytics="meeting-request" class="font-semibold text-primary underline underline-offset-4" href="/empresa/contacto">cuéntanos tu situación</a>.</p>
+    </aside>
   </section>
 </Layout>

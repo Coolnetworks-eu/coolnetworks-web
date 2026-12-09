@@ -19,7 +19,7 @@ Sustituye al proyecto de Hostinger Horizons `edc82c9d-4fec-483e-8b42-01568af657a
 | `src/data/redirects.json` | Rutas antiguas del sitio Horizons → 301 (las genera `scripts/postbuild.mjs` en `.htaccess`). |
 | `src/data/site.ts` | Contacto, traducciones (hreflang) y páginas `noindex`. |
 | `src/scripts/site.ts` | JS mínimo: menús, carrusel, aparición al hacer scroll, cookies, envío de formularios. Sin JS la web se lee igual. |
-| `php/contacto.php` | Backend del formulario de contacto y de los 4 diagnósticos (sustituye a PocketBase de Horizons). Se copia a `dist/api/`. |
+| `php/contacto.php` | Backend del formulario de contacto, del de `/diagnosticos` y de los 4 diagnósticos por área (sustituye a PocketBase de Horizons). Se copia a `dist/api/`. |
 | `scripts/postbuild.mjs` | Genera `dist/.htaccess` y copia el PHP. |
 | `scripts/check-routes.mjs` | Verificación (solo lectura) de una web desplegada. |
 | `public/img/` | Imágenes (las del sitio original, optimizadas a WebP). |

@@ -76,9 +76,15 @@ if ('IntersectionObserver' in window) {
 const floating = document.querySelector<HTMLElement>('[data-floating-cta]');
 const banner = document.querySelector<HTMLElement>('[data-cookie-banner]');
 const pageFooter = document.querySelector('footer');
-// En las páginas de diagnóstico el botón lleva al formulario de esa página, no al selector.
+// En las páginas con formulario de diagnóstico, "Solicitar diagnóstico" (cabecera, menú móvil y
+// barra flotante) lleva al formulario de esa misma página en vez de recargar /diagnosticos.
 const pageForm = document.getElementById('solicitud');
-if (floating && pageForm) floating.querySelector<HTMLAnchorElement>('a[href="/diagnosticos"]')?.setAttribute('href', '#solicitud');
+if (pageForm) {
+  document.querySelectorAll<HTMLAnchorElement>('a[data-analytics="diagnostic-request"][href="/diagnosticos"]').forEach((a) => {
+    a.setAttribute('href', '#solicitud');
+    if (mobile?.contains(a)) a.addEventListener('click', closeMobile);
+  });
+}
 const updateFloating = () => {
   if (!floating) return;
   const footerInView = !!pageFooter && pageFooter.getBoundingClientRect().top < window.innerHeight;
@@ -144,7 +150,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('form[data-cn-form
       box.tabIndex = -1;
       box.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="h-8 w-8 text-primary" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>'
         + '<h3 class="mt-4 font-display text-xl font-semibold text-[hsl(var(--ink))]">Solicitud recibida</h3>'
-        + '<p class="mt-2 text-base leading-relaxed text-muted-foreground">Te contactamos en un plazo máximo de 24 horas laborables para concretar el alcance del diagnóstico.</p>'
+        + '<p class="mt-2 text-base leading-relaxed text-muted-foreground">Te contactamos para concretar el alcance del diagnóstico.</p>'
         + '<button type="button" class="mt-6 min-h-[44px] border border-border px-4 text-xs font-semibold uppercase tracking-[0.1em] transition-colors hover:border-primary hover:text-primary">Enviar otra solicitud</button>';
       // mismo comportamiento que LeadForm.jsx: "Enviar otra solicitud" vuelve al formulario vacío
       box.querySelector('button')!.addEventListener('click', () => {
